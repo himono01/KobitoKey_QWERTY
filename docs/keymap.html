@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KobitoKey キーマップ</title>
+<meta name="claude:search" content="40キーの左右分割キーボード KobitoKey の全5レイヤーを描いたキーマップ配列図。QWERTY、数字と矢印、ファンクションとBluetooth、オートマウス、ブラウザ操作の各レイヤーを、キーキャップの並びとタップ・長押しの動作で示す。ZMKファームウェアのキーマップ表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111215);--ink:light-dark(#17181b,#ecebe7);--mute:light-dark(#62656c,#a3a6ad);--line:light-dark(#e4e4e2,#2a2c31);--case:#24262b;--cap:#f4f3ef;--capink:#1b1c1f;--ghost:#3a3d44}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS 1p","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px;font-weight:800}
+h2{font-size:26px;line-height:1.15;margin:0;font-weight:800}
+p{margin:0 0 8px;max-width:70ch}
+.lead{color:var(--mute)}
+nav{display:flex;gap:8px;overflow-x:auto;margin-top:20px;padding-bottom:4px}
+nav a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+nav a:focus-visible,nav a:hover{border-color:var(--ink)}
+nav i,h2 i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none;display:inline-block}
+section{border-top:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:6px}
+.head h2{display:flex;align-items:center;gap:10px}
+.enter{color:var(--mute);margin-bottom:18px}
+.enter b{color:var(--ink)}
+.scroll{overflow-x:auto;padding-bottom:6px}
+.kb{min-width:560px;background:var(--case);border-radius:18px;padding:clamp(12px,1.6vw,22px);box-shadow:0 10px 0 -4px #0003}
+.grid{display:grid;grid-template-columns:repeat(23,minmax(0,1fr));grid-auto-rows:auto;gap:6px 3px;position:relative}
+.k{aspect-ratio:1;background:var(--cap);color:var(--capink);border-radius:9px;padding:6% 7%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 -5px 0 #0000001f,inset 0 1px 0 #fff;font-size:clamp(12px,1.5vw,18px);line-height:1.15;overflow:hidden}
+.k .t{font-weight:800;word-break:keep-all;overflow-wrap:anywhere}
+.k .t.s{font-size:.78em;font-weight:700}
+.k .h{font-size:max(10px,.66em);font-weight:700;align-self:flex-start;padding:1px 6px;border-radius:6px;background:#00000014;color:#4a4d55}
+.k .h.l{background:var(--hc);color:#fff}
+.k.on{box-shadow:inset 0 -5px 0 #0000001f,inset 0 0 0 3px var(--c)}
+.k.g{background:var(--ghost);color:#9a9ea7;box-shadow:inset 0 -5px 0 #0000002a}
+.k.g .h{display:none}
+.combo{grid-row:2;align-self:end;justify-self:center;transform:translateY(62%);z-index:2;background:#ffd23f;color:#1b1c1f;font-weight:800;font-size:clamp(10px,1.1vw,14px);padding:2px 10px;border-radius:12px;white-space:nowrap;box-shadow:0 0 0 3px var(--case)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 32px;margin-top:18px;padding:0;list-style:none}
+.notes li{border-top:2px solid var(--c);padding-top:8px}
+.notes b{display:block}
+.key{color:var(--mute);font-size:14px;margin-top:14px}
+footer{color:var(--mute);font-size:14px}
+code{font-size:.92em}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>KobitoKey キーマップ</h1>
+<p class="lead">40キーの左右分割キーボード。親指の Space と Enter を長押ししてレイヤーを切り替え、右手のトラックボールを動かすとマウス用のレイヤーに自動で切り替わります。OSのキーボード設定は日本語（JIS）配列のままで使います。</p>
+<p class="key">キーの大きな文字はタップ、下の小さな札は長押ししたときの動作。暗いキーはそのレイヤーで割り当てがなく、下のレイヤーのキーがそのまま効きます。</p>
+<nav class="scroll" id="nav"></nav>
+</div></header>
+<main id="layers"></main>
+<footer class="band"><div class="wrap">
+<p>ソース：<code>config/KobitoKey.keymap</code>。BT切断キーは Layer 2 に追加済み（プルリクエスト #1）。</p>
+</div></footer>
+<script>
+{
+const L=(n,t)=>({t,h:'L'+n,l:n});
+const H=(t,h)=>({t,h});
+const N=null;
+const layers=[
+{id:'layer-0',name:'Layer 0　QWERTY',c:'#6b6f78',enter:'<b>常時</b>。基本のレイヤーです。',base:[],
+keys:['Q','W','E','R','T','Y','U','I','O',L(4,'P'),
+'A','S','D','F','G','H','J','K','L',H(';','右Ctrl'),
+'Z','X','C','V','B','N','M',',','.',H('[','右Shift'),
+'Alt','Win/⌘','Shift',L(1,'Space'),'Ctrl','BS',L(1,'Enter'),'Del','/',']'],
+combos:[[6,'D+F　英数'],[17,'J+K　かな']],
+notes:[['D と F を同時押し','英数（IMEオフ）'],['J と K を同時押し','かな（IMEオン）'],['右端の列','タップで記号、長押しで右Ctrl・右Shift。P の長押しで Layer 4']]},
+{id:'layer-1',name:'Layer 1　数字・矢印',c:'#2f6fde',enter:'<b>Space か Enter を長押し</b>している間。',base:[0],
+keys:['Esc','Home','↑','End',N,'@','7','8','9',L(2,'-'),
+H('Tab','Ctrl'),'←','↓','→',N,N,'4','5','6',H(':','右Ctrl'),
+'Shift',N,N,N,N,N,'1','2','3',H('^','右Shift'),
+N,N,N,L(2,'Space'),N,'Del',L(2,'Enter'),'0','¥','_'],
+notes:[['左手','矢印と Home / End。左端は Esc・Tab・Shift'],['右手','テンキー配置の数字と記号 @ : ^ ¥ _ -'],['もう片方の親指を長押し','Layer 2 へ']]},
+{id:'layer-2',name:'Layer 2　ファンクション・BT・メディア',c:'#e8742c',enter:'<b>Space と Enter を両方長押し</b>（Layer 1 中に右上の - を長押ししても入ります）。',base:[1,0],
+keys:['F1','F2','F3','F4','F5','BT 0','BT 1','BT 2','BT 3','BT 4',
+H('F6','Ctrl'),'F7','F8','F9','F10','切断 0','切断 1','切断 2','切断 3','切断 4',
+H('F11','Shift'),'F12','前の曲','再生 停止','次の曲','Alt+F4',N,N,N,N,
+'音量 +','音量 −',N,N,N,N,N,N,N,'BT 消去'],
+hi:[5,6,7,8,9,15,16,17,18,19,39],
+notes:[['BT 0〜4','Bluetoothの接続先を切り替え'],['切断 0〜4','その番号の接続先の接続だけを切る。ペアリングは残る'],['BT 消去','今選んでいる接続先のペアリングを消す']]},
+{id:'layer-3',name:'Layer 3　オートマウス',c:'#12a39a',enter:'<b>トラックボールを動かすと自動で</b>入り、操作をやめて5秒後に戻ります。',base:[0],
+keys:[N,N,N,N,N,N,'左 クリック','スクロール ↑','右 クリック',N,
+N,N,N,N,N,N,N,'スクロール ↓',N,N,
+N,N,N,N,N,N,N,N,N,N,
+N,N,N,N,N,N,N,N,N,'L0 に戻る'],
+notes:[['U・O','左クリック・右クリック'],['I・K','上・下にスクロール'],['右下の隅','すぐに Layer 0 へ戻る']]},
+{id:'layer-4',name:'Layer 4　マウス・ブラウザ操作',c:'#d13f8a',enter:'<b>P を長押し</b>している間。左手側は Layer 0 のままなので Alt・Shift・Ctrl を同時に使えます。',base:[0],
+keys:[N,N,N,N,N,'タブを 復元','前の タブ','中 クリック','次の タブ',N,
+N,N,N,N,N,'タブを 閉じる','戻る','再読込','進む',N,
+N,N,N,N,N,N,N,N,N,N,
+N,N,N,N,N,N,L(2,'Enter'),N,N,N],
+notes:[['Y・H','閉じたタブを復元（Ctrl+Shift+T）・タブを閉じる（Ctrl+W）'],['U・O と J・L','前後のタブ（Ctrl+PageUp/Down）・前後のページ（Alt+← →）'],['I・K','中クリック・再読込（Ctrl+R）']]}
+];
+const X=[0,100,200,300,400,650,750,850,950,1050];
+const X3=[0,100,250,350,450,600,700,800,950,1050];
+const col=i=>(i>=30?X3[i-30]:X[i%10])/50+1;
+const norm=k=>typeof k==='string'?{t:k}:k;
+const cap=(k,ly,i)=>{
+let g=false;
+if(k===N){g=true;for(const b of ly.base){const v=layers[b].keys[i];if(v!==N){k=v;break}}}
+k=norm(k);
+const long=k.t.length>3&&!/^F\d+$/.test(k.t);
+const t=k.t.split(' ').join('<br>');
+const h=k.h?`<span class="h${k.l!=null?' l':''}" style="${k.l!=null?'--hc:'+layers[k.l].c:''}">${k.h}</span>`:'';
+const on=!g&&ly.hi&&ly.hi.includes(i);
+return `<div class="k${g?' g':''}${on?' on':''}" style="grid-column:${col(i)}/span 2;grid-row:${Math.floor(i/10)+1}"><span class="t${long?' s':''}">${t}</span>${h}</div>`};
+document.getElementById('nav').innerHTML=layers.map(ly=>`<a href="#${ly.id}" style="--c:${ly.c}"><i></i>${ly.name.split('　')[1]}</a>`).join('');
+document.getElementById('layers').innerHTML=layers.map(ly=>`<section class="band" id="${ly.id}" style="--c:${ly.c}"><div class="wrap">
+<div class="head"><h2><i></i>${ly.name}</h2></div>
+<p class="enter">${ly.enter}</p>
+<div class="scroll"><div class="kb"><div class="grid">${ly.keys.map((k,i)=>cap(k,ly,i)).join('')}${(ly.combos||[]).map(([c,t])=>`<span class="combo" style="grid-column:${c}/span 2">${t}</span>`).join('')}</div></div></div>
+<ul class="notes">${ly.notes.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul>
+</div></section>`).join('');
+}
+</script>
+</body>
+</html>
